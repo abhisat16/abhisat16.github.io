@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Site stats</title>
+<style>
+body{margin:0;background:#F5F4EF;color:#111;font:16px/1.5 Georgia,serif}
+.w{max-width:760px;margin:0 auto;padding:48px 20px}
+.k{font:12px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#6E6E6E}
+h1{font-weight:400;font-size:40px;margin:10px 0 28px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.c{background:#FBFAF6;border:1px solid #B5B2A8;padding:22px}
+.c h2{font-weight:400;font-size:22px;margin:0 0 14px}
+.n{font-size:48px;line-height:1}.l{font:12px ui-monospace,Menlo,monospace;color:#6E6E6E;margin:4px 0 14px}
+.note{margin-top:28px;font-size:14px;color:#6E6E6E}
+a{color:#111}
+@media(max-width:600px){.g{grid-template-columns:1fr}}
+</style></head><body><div class="w">
+<span class="k">private · not linked from the site</span>
+<h1>Who's been visiting</h1>
+<div class="g">
+ <div class="c"><h2>Portfolio</h2><div class="n" id="portfolio-visitors">…</div><div class="l">unique visitors</div><div class="n" id="portfolio-views">…</div><div class="l">page views</div><a href="/">open ↗</a></div>
+ <div class="c"><h2>AuthBench</h2><div class="n" id="authbench-visitors">…</div><div class="l">unique visitors</div><div class="n" id="authbench-views">…</div><div class="l">page views</div><a href="/authbench/">open ↗</a></div>
+</div>
+<p class="note">Counted since 4 December 2026. "Unique visitors" counts each browser once. Your own visits are not counted on any browser where you have opened the site once with <code>?notrack</code> at the end of the address. <span id="upd"></span></p>
+</div>
+<script>
+["portfolio-visitors","portfolio-views","authbench-visitors","authbench-views"].forEach(function(k){
+ fetch("https://abacus.jasoncameron.dev/get/abhisat16-site/"+k).then(function(r){return r.ok?r.json():{value:0}}).then(function(d){document.getElementById(k).textContent=(d.value||0).toLocaleString()}).catch(function(){document.getElementById(k).textContent="–"});
+});
+document.getElementById("upd").textContent="Updated "+new Date().toLocaleString()+".";
+</script>
+</body></html>
