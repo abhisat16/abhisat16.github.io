@@ -119,7 +119,7 @@ p{margin:0}
 .pj:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
 .pj .fig{height:210px;border-bottom:2px solid var(--ink);background:var(--card);display:grid;place-items:center;overflow:hidden}
 .pj .fig svg{width:100%;height:100%}
-.pj .fig img{width:70%}
+.pj .fig img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15) contrast(1.02);transition:transform .4s,filter .4s}.pj:hover .fig img{transform:scale(1.04);filter:none}a.pj{display:block;color:inherit;text-decoration:none}.pj .pjgo{display:block;margin-top:12px;font-family:'IBM Plex Mono',monospace;font-size:13px;text-decoration:underline;text-underline-offset:3px}
 .pj .body{padding:22px}
 .pj .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .pj h3{font-size:27px}
@@ -302,7 +302,7 @@ footer .in{max-width:1240px;margin:0 auto;padding:22px max(4vw,16px);display:fle
   <section class="sec" id="projects" aria-labelledby="pj-h">
     <div class="lab">projects</div>
     <div>
-      <div class="h2"><h2 id="pj-h">Projects</h2><small>6 · hover to animate</small></div>
+      <div class="h2"><h2 id="pj-h">Projects</h2><small>6 · tap a card to open</small></div>
       <div class="grid2" id="pjl"></div>
     </div>
   </section>
@@ -452,7 +452,13 @@ glp:'<path stroke="#B5B2A8" d="M30 180h320M30 30v150"/><path class="svg-k draw" 
 lep:'<path class="svg-y" d="M150 180c-26 0-30-30-27-62s4-70 29-75c24-5 29 18 26 44s12 34 10 58c-2 26-17 35-38 35z"/><path class="svg-k draw" pathLength="1" d="M240 40v140"/><path class="svg-k" d="M232 40h16M232 180h16M234 75h12M234 110h12M234 145h12M60 30h24M60 30v24M320 30h-24M320 30v24M60 190h24M60 190v-24M320 190h-24M320 190v-24"/>',
 mat:'<path class="svg-k" d="M135 45c0-16 12-24 55-24s55 8 55 24M135 165c0 16 12 24 55 24s55-8 55-24"/><rect class="svg-y" x="125" y="45" width="130" height="120" rx="30"/><path class="svg-k draw" pathLength="1" style="stroke-width:3" d="M142 106h24l9-22 14 44 11-30 7 8h26"/><path class="svg-k" d="M280 80a34 34 0 0 1 0 52M298 66a56 56 0 0 1 0 80"/>'};
 const PJ=[['auth','AuthBench',"Do free AI models approve what the notes don't support?",'medspaCy + ConText · 8 free LLMs · 8 hybrids','working paper'],['onco','OncoSaathi','Can patients navigate a cancer hospital in their own language?','Sarvam AI · WhatsApp · 9 Indian languages','round 2'],['aahar','Aahar.ai','Personalised nutrition, starting from the Indian plate.','health-tech platform · building since 2025','building'],['glp','GLP-1 outcomes','Who benefits from GLP-1 therapy, who stops, and why?','real-world data · Novo Nordisk mentor','ongoing'],['lep','Leprosy foot CV','Can a smartphone photo size protective footwear?','computer vision · LEPRA–IIHMR field deployment','BTS 2026 shortlist'],['mat','MatriGuard','Can a wristband flag maternal danger signs early?','IoT · MEOWS-based ML alerts to ASHA / 108','care tech 2026']];
-$('pjl').innerHTML=PJ.map(p=>`<article class="frame pj"><div class="fig">${p[0]==='aahar'?'<img src="img/aahar.jpg" alt="aahar.ai logo">':`<svg viewBox="0 0 380 210" aria-hidden="true">${FIG[p[0]]}</svg>`}</div><div class="body"><div class="top"><h3>${esc(p[1])}</h3><span class="chip">${esc(p[4])}</span></div><p>${esc(p[2])}</p><small>${esc(p[3])}</small></div></article>`).join('');
+const PJX={auth:['img/projects/authbench.jpg','50% 20%','authbench/','read the research ↗'],
+onco:['img/projects/oncosaathi.jpg','50% 30%','#posts','watch the demo ↓'],
+aahar:['img/pitch.jpg','50% 45%','https://www.linkedin.com/feed/update/urn:li:activity:7323352819774763008/','read on linkedin ↗'],
+glp:['img/campus.jpg','50% 50%','https://www.linkedin.com/in/abhijeetsat/recent-activity/all/','follow on linkedin ↗'],
+lep:['img/bts-summit.jpg','50% 35%','https://www.linkedin.com/feed/update/urn:li:activity:7527979856144338944/','read on linkedin ↗'],
+mat:['img/caretech.jpg','50% 40%','https://www.linkedin.com/feed/update/urn:li:activity:7496018235893456896/','read on linkedin ↗']};
+$('pjl').innerHTML=PJ.map(p=>{const x=PJX[p[0]];const ext=/^https?:/.test(x[2]);return `<a class="frame pj" href="${x[2]}"${ext?' target="_blank" rel="noopener"':''}><div class="fig"><img src="${x[0]}" alt="${esc(p[1])}" style="object-position:${x[1]}" loading="lazy"></div><div class="body"><div class="top"><h3>${esc(p[1])}</h3><span class="chip">${esc(p[4])}</span></div><p>${esc(p[2])}</p><small>${esc(p[3])}</small><span class="pjgo">${esc(x[3])}</span></div></a>`}).join('');
 
 /* journey */
 const JR=[['build','apr 2025 → now','building','Building Aahar.ai','Self-employed · Bengaluru','Building a personalised, regionally focused nutrition platform for Indian households, starting from the plate people already eat.',['product','nutrition AI','public health'],['website'],'img/aahar.jpg'],
