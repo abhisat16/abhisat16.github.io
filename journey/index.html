@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Career journey</title>
+<meta name="claude:search" content="A one-page career journey with a list of written articles at the end, laid out as a straight vertical timeline: each milestone from school and dental training through research, patents, startup pitches, hospital work, an AI course and healthcare AI safety projects sits on the line. Hovering a milestone shows a quick preview with a photo and key facts, and clicking opens the full story with links. A projects section below works the same way. Like an interactive résumé or portfolio timeline.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f8fa;--card:#fff;--ink:#14243a;--soft:#5a6878;--ring:#d3dbe4;--nav:#1f3a5f;--acc:#0f766e;--tint:#e6f2f1}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,5vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font:700 clamp(34px,5.5vw,54px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 8px}
+h2.sec{font:700 clamp(26px,4vw,38px)/1.1 "Inter Tight",Inter,sans-serif;margin:clamp(40px,6vw,72px) 0 6px}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--soft);margin:0;max-width:56ch}
+.tl{list-style:none;margin:32px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:97px;top:8px;bottom:8px;width:2px;background:var(--ring)}
+.tl>li{display:grid;grid-template-columns:84px 28px minmax(0,1fr);gap:0 0;align-items:start;position:relative;padding-bottom:4px}
+.yr{grid-column:1;text-align:right;font:700 15px/1.3 "Inter Tight",Inter,sans-serif;color:var(--acc);padding:8px 8px 0 0}
+.era-b{grid-column:3;min-width:0;padding-bottom:18px}
+.eh{font:600 17px/1.3 "Inter Tight",Inter,sans-serif;color:var(--nav);padding-top:6px}
+.eh small{display:block;font:400 13px/1.3 Inter,sans-serif;color:var(--soft)}
+.br{list-style:none;margin:8px 0 0 4px;padding:0 0 0 26px}
+.br>li{position:relative;display:flex;align-items:flex-start;gap:8px;padding:3px 0}
+.br>li::before{content:"";position:absolute;left:-26px;top:21px;width:24px;height:2px;background:var(--ring)}
+.br>li::after{content:"";position:absolute;left:-26px;top:0;bottom:0;width:2px;background:var(--ring)}
+.br>li:last-child::after{bottom:auto;height:22px}
+.bd{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--acc);line-height:1.2}
+.dot{grid-column:2;justify-self:center;margin-top:9px;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--nav);position:relative;z-index:1}
+li.now .dot{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 5px #0f766e22}
+.item{grid-column:3;position:relative;width:fit-content;max-width:100%}
+.card{display:flex;gap:10px;min-width:180px;align-items:center;width:100%;max-width:440px;text-align:left;background:var(--card);border:1px solid var(--ring);border-radius:10px;padding:5px 10px 5px 6px;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s}
+.card:hover,.card:focus-visible,.item.open .card{border-color:var(--acc);box-shadow:0 6px 18px #14243a18;outline:none}
+.th{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--ring);background:#fff;display:grid;place-items:center;overflow:hidden}
+.th img{width:100%;height:100%;object-fit:cover}
+.th svg{width:18px;height:18px;fill:none;stroke:var(--nav);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ct{min-width:0}
+.ct b{display:block;font:600 14px/1.25 "Inter Tight",Inter,sans-serif}
+.ct span{display:none;font-size:13px;color:var(--soft);line-height:1.3;max-width:300px}
+.item:hover .ct span,.item:focus-within .ct span{display:block}
+@media(hover:none){.ct span{display:block}}
+.peek{position:absolute;left:calc(100% + 14px);top:-6px;width:300px;background:#fff;border:1px solid var(--ring);border-radius:14px;box-shadow:0 18px 40px #14243a26;padding:12px;z-index:20;opacity:0;visibility:hidden;transform:translateX(-6px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none}
+.item:hover .peek,.item:focus-within .peek{opacity:1;visibility:visible;transform:none}
+.peek .pi{display:block;width:100%;height:160px;object-fit:contain;background:#eef2f6;border-radius:10px;margin-bottom:10px}
+.peek p{margin:0 0 6px;font-size:14px;color:var(--ink)}
+.peek ul{margin:0;padding-left:18px;font-size:14px;color:var(--soft)}
+.peek li{display:list-item;padding:0;grid-template-columns:none}
+.peek .hint{display:block;margin-top:8px;font-size:12px;color:var(--acc);font-weight:600}
+@media(max-width:940px){.peek{display:none}}
+@media(max-width:560px){.br{padding-left:18px}.br>li::before{left:-18px;width:16px}.br>li::after{left:-18px}.tl::before{left:12px}.tl>li{grid-template-columns:28px minmax(0,1fr)}.yr{grid-column:2;text-align:left;padding:0 0 4px;grid-row:1}.dot{grid-column:1;grid-row:1/3;margin-top:4px}.item{grid-column:2}}
+h3.seg{font:600 18px/1.3 "Inter Tight",Inter,sans-serif;color:var(--nav);margin:26px 0 0}
+h3.seg small{font:400 14px Inter,sans-serif;color:var(--soft);margin-left:8px}
+.pj{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:18px;list-style:none;padding:0;align-items:start}
+.pc{position:relative;display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;text-align:left;background:#fff;border:1px solid var(--ring);border-radius:10px;padding:8px;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s;width:100%}
+.pj li{position:relative;height:70px}
+.pc{height:100%}
+.pc:hover,.pc:focus-visible{position:absolute;top:0;left:0;height:auto;min-height:100%;z-index:5;border-color:var(--acc);box-shadow:0 6px 18px #14243a18;outline:none}
+.pc .pim{display:grid;place-items:center;width:44px;height:44px;border-radius:7px;background:#eef2f6;overflow:hidden;transition:width .2s,height .2s}
+.pc .pim img{width:100%;height:100%;object-fit:cover}
+.pc .pim svg{width:22px;height:22px;fill:none;stroke:var(--nav);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pc:hover .pim,.pc:focus-visible .pim{grid-column:1/-1;width:100%;height:130px}
+.pc:hover .pim img,.pc:focus-visible .pim img{object-fit:contain}
+.pc .pb{display:block;min-width:0}
+.pc:hover .pb,.pc:focus-visible .pb{grid-column:1/-1}
+.pc .cat{display:block;font-size:11px;font-weight:600;color:var(--acc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:600 14px/1.3 "Inter Tight",Inter,sans-serif;margin:1px 0 0}
+.pc:hover b,.pc:focus-visible b{display:block}
+.pc .one,.pc .more,.pc .rd{display:none}
+.pc:hover .one,.pc:focus-visible .one,.pc:hover .more,.pc:focus-visible .more,.pc:hover .rd,.pc:focus-visible .rd{display:block}
+.pc .one{font-size:13px;color:var(--soft);margin:4px 0 0}
+.pc .more{font-size:13px;color:var(--ink)}
+.pc .more p{margin:6px 0 0}
+a.pc{text-decoration:none}
+.pc .rd{margin-top:6px;font-size:12px;font-weight:600;color:var(--acc)}
+@media(hover:none){.pj li{height:auto}}
+@media(prefers-reduced-motion:reduce){.peek,.pc .more,.card,.pc{transition:none}}
+.modal{position:fixed;inset:0;z-index:50;background:#14243a66;display:grid;place-items:center;padding:16px}
+.box{width:min(640px,100%);max-height:min(88vh,820px);overflow:auto;background:#fff;color:var(--ink);border:1px solid var(--ring);border-radius:16px;padding:clamp(18px,4vw,30px);box-shadow:0 24px 60px #14243a40}
+.box .mi{display:block;width:100%;max-height:52vh;object-fit:contain;background:#eef2f6;border-radius:12px;margin:0 0 14px}
+.box .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:0 0 14px}
+.box .gal img{width:100%;height:260px;object-fit:contain;background:#eef2f6;border-radius:12px}
+.box .era{color:var(--acc);font-weight:600;font-size:14px;margin:0 0 4px}
+.box h3{font:700 clamp(24px,4vw,32px)/1.12 "Inter Tight",Inter,sans-serif;margin:0 0 12px}
+.box h4{font:600 15px "Inter Tight",Inter,sans-serif;margin:14px 0 2px;color:var(--soft)}
+.box p{margin:0 0 10px}.box ul,.box ol{margin:0 0 12px;padding-left:20px}.box li{margin-bottom:5px}
+.lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.lk a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:1px solid var(--ring);border-radius:21px;text-decoration:none;font-size:14px;font-weight:600;color:var(--acc)}
+.todo{background:#fff7e6;border-left:3px solid #d99a00;border-radius:6px;padding:10px 14px;font-size:14px;color:#6b4e00;margin-top:10px}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:18px}
+.nav button,.close{min-width:44px;min-height:44px;border-radius:22px;border:1px solid var(--ring);background:#fff;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer;padding:0 14px}
+.close{float:right;margin:-6px -6px 0 12px;padding:0}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+  <h1>Dr. Abhijeet Satapathy</h1>
+  <p class="lead">From dental surgeon to healthcare AI safety. Hover over a milestone to expand it, click for the full story.</p>
+  <ol class="tl" id="tl"></ol>
+  <h2 class="sec">Projects</h2>
+  <p class="lead">What I've built. Hover for a summary, click for details and links.</p>
+  <div id="pj"></div>
+  <h2 class="sec">Writing</h2>
+  <p class="lead">Articles I've written on LinkedIn, turning AI and AI safety research into plain language. Hover for the takeaway, click to read.</p>
+  <ul class="pj" id="wr"></ul>
+</div></div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box" id="box"></div></div>
+<script>
+{
+const I={
+ cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v5"/>',
+ tooth:'<path d="M12 5c-2-1.5-6-2-6.5 2.5-.3 3 1.2 4.5 1.5 7 .3 2.5 1 5 2.2 5 1.4 0 1.3-4 2.8-4s1.4 4 2.8 4c1.2 0 1.9-2.5 2.2-5 .3-2.5 1.8-4 1.5-7C18 3 14 3.5 12 5z"/>',
+ flask:'<path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/>',
+ device:'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 9h1.5l1-2 1.5 4 1-2H15"/><path d="M10 17h4"/>',
+ trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8 20h8M9 17h6"/>',
+ hospital:'<rect x="4" y="7" width="16" height="14" rx="1"/><path d="M12 10v4M10 12h4"/><path d="M9 21v-3h6v3"/><path d="M9 7V4h6v3"/>',
+ pause:'<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
+ laptop:'<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ arrow:'<circle cx="12" cy="12" r="9"/><path d="M8 12h8M13 8l4 4-4 4"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ pulse:'<circle cx="12" cy="12" r="8"/><path d="M6 12h3l1.5-3 3 6 1.5-3h3"/>',
+ bowl:'<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/>',
+ pill:'<rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M9.5 8.5l5 7"/>',
+ chart:'<path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/>',
+ nodes:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l3 8M16 7.5l-3 8M8.5 6h7"/>',
+ ruler:'<rect x="3" y="8" width="18" height="8" rx="1"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/>',
+ doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+ lens:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M8.5 11h5M11 8.5v5"/>'
+};
+const T=[
+ {k:'About me',y:'Who I am',sub:'An Air Force family: Punjab, Gorakhpur, Odisha, now Bangalore.',img:'img/portrait.jpg',pos:'50% 20%',
+  peek:['Father served about 20 years in the Indian Air Force','Brother: product & strategy lead, Sarvam AI','Under-16 state-level chess champion'],
+  era:'Background',h:'An Air Force family, three states',
+  body:`<p>My father served in the Indian Air Force for about 20 years, so I grew up moving: born and raised in Punjab, then 12 years in Gorakhpur, Uttar Pradesh, before we moved to Odisha.</p><p>My brother is product and strategy lead at Sarvam AI. He's the one who told me to come to Bangalore.</p><h4>Outside work</h4><ul><li>Under-16 state-level chess champion. I still play with friends, just for fun now.</li><li>Movies: most recently <i>Doomsday</i></li><li>Books: just finished one by Dr. Eric Topol</li></ul>`},
+ {k:'School',y:'Class 12',sub:'D.A.V. Public School, Chandrasekharpur. U-16 state chess champion.',ic:'cap',
+  peek:['Class 12, Biology','Under-16 state-level chess champion','Two drop years preparing for MBBS'],
+  era:'D.A.V. Public School, Chandrasekharpur',h:'Class 12, chess, then two years of medical prep',
+  body:`<p>Class 12 with Biology at D.A.V. Public School, Chandrasekharpur, Bhubaneswar.</p><p><b>Under-16 state-level chess champion.</b></p><p>Then I took two years to prepare for medical entrance. I didn't get a government MBBS seat, and a private MBBS seat wasn't something my family could afford, so I chose dentistry.</p>`},
+ {k:'BDS',y:'2020 – 2025',sub:'Institute of Dental Sciences (SOA), Bhubaneswar.',img:'img/ids-campus.jpg',pos:'60% 40%',gal:['img/ids-campus.jpg','img/scrubs.jpg'],
+  peek:['One of India\'s top 10 dental colleges','Hackathons, quizzes, research and patents alongside','MediRath reached a hackathon final'],
+  era:'Institute of Dental Sciences (SOA), Bhubaneswar',h:'Bachelor of Dental Surgery',
+  body:`<p>BDS at the Institute of Dental Sciences, Siksha 'O' Anusandhan, Bhubaneswar, 2020 to 2025, one of India's top 10 dental colleges.</p><p>I kept trying things alongside the degree: hackathons (MediRath reached the final round), quizzes, research and patents. The next stops are all from these years.</p>`},
+ {k:'MediRath',y:'2021',sub:'Telemedicine for retired defence personnel. Final round.',img:'img/medirath.jpg',pos:'50% 50%',
+  peek:['Startup India hackathon, Feb – Jun 2021','Telemedicine for ex-servicemen far from hospitals','Selected for the final round'],
+  era:'Startup India hackathon · Feb – Jun 2021',h:'MediRath: reached the final round',
+  body:`<p>An app for retired defence personnel who live far from hospitals, using telemedicine to cover their medical needs and ease doctors' workload. Close to home, as an Air Force family.</p><p>The plan was to work with bodies like ECHS, the railway medical board and state rural health schemes.</p><p><b>Selected for the final round.</b></p>`,
+  links:[['On my LinkedIn','https://www.linkedin.com/in/abhijeetsat/details/experience/']]},
+ {k:'ICMR research',y:'2023 – 2025',sub:'ICMR-STS scholar, top 300 dental students in India.',img:'img/icmr-cert.jpg',pos:'50% 50%',
+  peek:['₹50,000 ICMR research grant','Dual vital staining for early oral cancer','Published in BDJ Open (Springer Nature)'],
+  era:'ICMR-STS research scholar · Nov 2023 – Jan 2025',h:'Oral cancer screening research',
+  body:`<ul><li>Selected for the ICMR Short-Term Studentship, among the top 300 dental students in India, with a ₹50,000 grant</li><li>Clinical research on <b>dual vital staining</b> for early detection of oral cancer</li><li>Published in <b>BDJ Open</b> (Springer Nature): see the next stop</li></ul><p><b>Certificate</b> (shown above): Short Term Studentship 2023, Department of Health Research, ICMR. Project: "Double vital staining procedure as a diagnostic adjunct in tobacco-induced oral mucosal lesions as a screening tool for oral squamous cell carcinoma", under Dr. Satyaranjan Misra. Graded Satisfactory (ref. 2023-09846). Two months, in BDS third year.</p>`},
+ {k:'BDJ Open paper',y:'Nov 2025',sub:'My first international paper, Springer Nature.',img:'img/paper-bdj-p1.jpg',pos:'50% 0%',gal:['img/paper-bdj-p1.jpg','img/paper-bdj-fig1.jpg'],
+  peek:['50 tobacco users with oral lesions','Methylene blue: 94.7% sensitivity, 90% accuracy','72% said they were willing to quit after staining'],
+  era:'BDJ Open 11, article 86 · 28 Nov 2025 · Springer Nature',h:'Vital staining as a tobacco cessation aid and diagnostic adjunct',
+  body:`<p><b>Authors:</b> Satya Ranjan Misra, Abhijeet Satpathy, Rupsa Das, Krishna Madhuri Dash.</p><p>A cross-sectional study of 50 adult tobacco users with oral lesions. Each lesion was stained first with methylene blue, then Lugol's iodine, and checked against biopsy.</p><ul><li>Methylene blue alone: <b>94.7% sensitivity, 87.1% specificity, 90% accuracy</b></li><li>Adding Lugol's iodine raised sensitivity to 100% but lowered accuracy to 80%</li><li>After seeing their stained lesions, <b>72% said they were willing to quit tobacco</b></li></ul><p>So staining works both as a diagnostic aid and as a push to quit.</p><p><b>My role:</b> secured the funding (ICMR Short Term Studentship 2023-09846) and wrote the original draft. Second image: the paper's Figure 1, showing the dual staining on a leukoplakic patch and a malignant growth.</p>`,
+  links:[['Read the paper','https://www.nature.com/articles/s41405-025-00382-0']]},
+ {k:'Navi-Care',y:'Apr 2024',sub:'Hospital navigation, SOA E-Summit 2024.',img:'img/navicare.jpg',pos:'50% 20%',
+  peek:['SOA E-Summit 2024, 6–7 April, Bhubaneswar','Indoor navigation for patients and caretakers','The idea behind OncoSaathi two years later'],
+  era:'SOA E-Summit 2024 · 6–7 April 2024 · Bhubaneswar',h:'Navi-Care',
+  body:`<p>A simple navigation tool for patients and their caretakers inside a hospital.</p><p>Built for the hackathon at SOA University's E-Summit 2024 ("Unleash your potential"). The same problem I came back to two years later with <b>OncoSaathi</b>.</p>`,
+  links:[['LinkedIn post','https://www.linkedin.com/feed/update/urn:li:activity:7184073757995548672/']]},
+ {k:'Patents',y:'2024',sub:'Three medical device patents filed, two pending.',ic:'device',
+  peek:['Automated wax dispensing device for occlusal rims','Painless rubber dam clamp','Confirmation letters received'],
+  era:'Indian Patent Office · filed 2024',h:'Three medical device patents filed',
+  body:`<p>I filed three patents. One was rejected; two are pending, and I've received their confirmation letters:</p><ol><li><b>Automated wax dispensing device for occlusal rims</b></li><li><b>Painless rubber dam clamp</b></li></ol>`},
+ {k:'AUUM Platforms',y:'2024',sub:'Clinical research associate, medical devices.',ic:'pulse',
+  peek:['Device design validation and clinical testing','Market research and regulatory review','Prototype testing for the next version'],
+  era:'AUUM Platforms · May – Jul 2024',h:'Clinical research associate, medical devices',
+  body:`<ul><li>Medical device design validation and clinical testing in a cross-functional team</li><li>Market research and regulatory review for compliance documents</li><li>Prototype testing, recording results to guide the next version</li></ul>`},
+ {k:'Aahar.ai',y:'Apr 2025',sub:'1st prize, best startup pitch. The only doctor, 100 teams.',img:'img/pitch.jpg',pos:'50% 30%',
+  peek:['Impulse Startup Conclave 2025, AIC-SOA & Startup Odisha','Only doctor pitching, first out of 100 teams','Lab reports to regional diet plans'],
+  era:'Impulse Startup Conclave 2025 · AIC-SOA Foundation &amp; Startup Odisha',h:'Aahar.ai: 1st prize, best startup pitch',
+  body:`<p>Aahar.ai turns medical reports into personalised diet plans in regional languages, using local food, for diabetes, obesity and hypertension.</p><p>At <b>Impulse Startup Conclave 2025</b>, run by AIC-SOA Foundation with Startup Odisha, I was the only doctor pitching, and Aahar.ai won <b>1st prize for best startup pitch, out of 100 teams</b>.</p>`,
+  links:[['Open the Aahar.ai website','https://abhisat16.github.io/aahar-ai/'],['LinkedIn post','https://www.linkedin.com/feed/update/urn:li:activity:7323352819774763008/']]},
+ {k:'House surgeon',y:'2025',sub:'5,000+ outpatients in six months.',img:'img/clinic.jpg',pos:'50% 25%',
+  peek:['5,000+ outpatients, consultations included','500+ extractions, 30+ root canals','500+ OPGs, 30+ CBCTs analysed'],
+  era:'SCB Government Dental College · 1 year',h:'A year in a government hospital',
+  body:`<p>Clinical practice in private dental hospitals wasn't giving me real hands-on work, so I applied to a government hospital and worked there as a house surgeon for a year.</p><p><b>5,000+ outpatients handled in six months</b>, consultations included, in a hospital that sees 400 to 500 patients a day.</p><ul><li>500+ extractions</li><li>6 impactions</li><li>20+ intermaxillary fixations</li><li>3 trauma cases managed</li><li>30+ root canal treatments</li><li>500+ OPGs and 30+ CBCT scans taken and analysed</li><li>100+ orthodontic brace, wire and module changes</li></ul><p>Patients kept asking me "Sir, ye kaun sa department hai?", which later shaped OncoSaathi.</p>`},
+ {k:'Dicemed',y:'2025',sub:'Clinical reviewer for an AI health product.',ic:'laptop',
+  peek:['Prototyped AI features','User flows for clinical workflows','1–2 month stint'],
+  era:'Dicemed · 1–2 months',h:'Clinical reviewer, AI product',
+  body:`<p>A short stint helping Dicemed develop its product as a clinical reviewer: prototyping AI features, user flows, and how AI fits into clinical workflows.</p>`},
+ {k:'GDHS 2025',y:'Sept 2025',sub:'Global Digital Health Summit, Mumbai.',img:'img/gdhs-stand.jpg',pos:'50% 15%',
+  peek:['19–21 September 2025','Jio World Convention Centre, Mumbai'],
+  era:'Global Digital Health Summit 2025 · Mumbai',h:'Global Digital Health Summit',
+  body:`<p>Attended the Global Digital Health Summit, 19–21 September 2025, at the Jio World Convention Centre in Mumbai.</p>`},
+ {k:'scanO offer',y:'21 May 2026',sub:'Job offer the day I finished my internship. I chose AI instead.',img:'img/scano-offer.jpg',pos:'50% 0%',
+  peek:['Partnerships & Market Expansion Associate','scanO (Trismus Healthcare Technologies), Pune','Arrived the same day my internship ended'],
+  era:'scanO · Pune · 21 May 2026',h:'A full-time offer, and why I turned it down',
+  body:`<p>On the same day I completed my internship, I received a full-time offer from scanO (Trismus Healthcare Technologies), a Pune dental AI startup, as <b>Partnerships &amp; Market Expansion Associate</b>, reporting to the CEO.</p><p>The letter cited my clinical foundation, my healthcare-innovation and medical-device research, my filed patents, and my assignment on market evaluation, partnership economics and term sheets.</p><p>The role covered academic and hospital partnerships, regulatory pathways (CDSCO, CE and others), and patent filing. I turned it down to learn how AI itself works, and joined IIHMR Bangalore.</p>`},
+ {k:'IIHMR Bangalore',y:'Aug 2026',sub:'PGDM, AI & Data Science in Healthcare.',img:'img/speaking.jpg',pos:'50% 20%',
+  peek:['Turned down a full-time offer to learn AI properly','Python and data science basics first','Research with professors: e-pharmacy reviews, oral cancer AI'],
+  era:'IIHMR Bangalore · from Aug 2026',h:'PGDM, AI &amp; Data Science in Healthcare',
+  body:`<p>I turned down a full-time offer from scanO, a Pune health-tech startup, to learn how AI can make a real difference in healthcare. My brother suggested Bangalore, where I found IIHMR's AI course for healthcare graduates.</p><p>The first months were the basics: Python and data science. Alongside, side projects and hackathons. Won some, lost many.</p><h4>Research with my professors</h4><ul><li><b>E-pharmacy reviews:</b> aspect-based sentiment analysis of what people say online, to tell e-pharmacies and hospitals what to fix</li><li><b>AI for oral cancer screening:</b> AI-segmented <b>800+ oral cancer images</b> to build a training dataset</li></ul>`},
+ {k:'MatriGuard',y:'Aug 2026',sub:'3rd of 20 teams, Care Tech Challenge.',img:'img/caretech.jpg',pos:'50% 20%',
+  peek:['90 minutes, problem to pitch','IoT wristband + ML on MEOWS scores','Alerts ASHA workers, dispatches 108'],
+  era:'Care Tech Challenge 2026 · 3rd of 20 teams',h:'MatriGuard: 3rd prize in 90 minutes',
+  body:`<p>The challenge: reduce maternal deaths with technology. We had 90 minutes to understand the problem, design a solution and pitch it.</p><h4>What we designed</h4><ul><li>An <b>IoT wristband</b> that tracks a pregnant woman's vital signs</li><li>An <b>ML model trained on MEOWS</b> (Modified Early Obstetric Warning System) triage rules, which turns those vitals into a danger score</li><li>When the score crosses a threshold: an instant alert to nearby <b>ASHA workers</b>, automatic <b>108 ambulance</b> dispatch and <b>hospital bed pre-booking</b></li></ul><p>The aim: cut the delay between a danger sign and emergency care.</p>`,
+  links:[['LinkedIn post','https://www.linkedin.com/feed/update/urn:li:activity:7496018235893456896/']]},
+ {k:'AI in oral cancer',y:'Sept 2026',sub:'First-author paper, Annals of Research in Oncology.',img:'img/aro-cover.jpg',pos:'50% 0%',gal:['img/aro-cover.jpg','img/paper-aro.jpg'],
+  peek:['Toluidine blue staining + CNN image classification','Smartphone triage at the point of care','Vol. 6 No. 3, 2026'],
+  era:'Annals of Research in Oncology · Vol. 6 (No. 3) 2026 · opinion paper · first author',h:'Vital staining and AI in oral cancer detection',
+  body:`<p><b>Vital Staining and Artificial Intelligence in Oral Cancer Detection: A Hybrid Diagnostic Approach for Global Health Equity</b></p><p><b>Authors:</b> Abhijeet Satpathy, Rupsa Das, Satya Ranjan Misra. pp. 178–184, doi 10.48286/aro.2026.132.</p><p>Staining is cheap and simple but depends on who reads it; AI is consistent but needs equipment. We propose both together: toluidine blue staining plus CNN image classification on a smartphone, as a low-cost triage step for village patients, with tele-referral.</p><p>Roadmap: an open image repository, a STARD-compliant trial, cost-effectiveness in DALYs, and India's CDSCO software-as-medical-device sandbox.</p>`,
+  links:[['Read the paper','https://www.annals-research-oncology.com/vital-staining-and-artificial-intelligence-in-oral-cancer-detection-a-hybrid-diagnostic-approach-for-global-health-equity/']]},
+ {k:'Narayana Health',y:'Oct 2026',sub:'Two days with a hospital building its own AI.',img:'img/narayana.jpg',pos:'50% 20%',
+  peek:['AI clinical insights, digital registration','Workflow automation with the athmâ team','Lesson: build beside clinicians'],
+  era:'Industry visit · Narayana Health',h:'Inside a hospital building its own AI',
+  body:`<p>Two days seeing AI-driven clinical insights, digital registration and workflow automation at Narayana Health, with the athmâ product team.</p><p>The lesson: build technology from inside the hospital, beside clinicians, not in isolation.</p>`,
+  links:[['LinkedIn post','https://www.linkedin.com/feed/update/urn:li:activity:7521634774910791680/']]},
+ {k:'BTS 2026 poster',y:'Nov 2026',sub:'Leprosy foot measurement, shortlisted at Bengaluru Tech Summit.',img:'img/bts-poster-photo.jpg',pos:'50% 30%',
+  peek:['Poster delegate, 17–19 Nov, BIEC Bengaluru','Smartphone photos to size protective footwear','LEPRA–IIHMR field deployment'],
+  era:'Bengaluru Tech Summit 2026 · poster delegate',h:'Leprosy foot measurement, shortlisted at BTS',
+  gal:['img/bts-poster-photo.jpg','img/bts-poster.jpg','img/bts-summit.jpg'],
+  body:`<p><b>AI-Powered Smartphone-Based Foot Measurement for Customized Protective Footwear in Leprosy: The LEPRA–IIHMR Field Deployment</b></p><p>Shortlisted as a poster at Bengaluru Tech Summit 2026 (theme: "AI &amp; Beyond").</p><p>Poster POS-58. Authors: Dr Akash Gajanan Prabhune, Adith Vijay, Dr Abhijeet Satapathy, Arun Kumar (IIHMR Bangalore and LEPRA Society).</p><p><b>Key finding:</b> smartphone photos and a printed marker card measured leprosy-affected feet with half the error after calibration, with overall error against clinician measurement falling from 23.8% to 12.2%.</p><p>Pipeline: capture plantar, dorsal and medial photos, segment the foot, locate landmarks, scale with the marker card, and output length, widths and girth for footwear.</p>`,
+  links:[['LinkedIn post','https://www.linkedin.com/feed/update/urn:li:activity:7527979856144338944/']]},
+ {k:'OncoSaathi',y:'Dec 2026',sub:'Selected for round two, KCDH IIT Bombay & Koita Foundation.',img:'img/oncosaathi.jpg',pos:'50% 0%',
+  peek:['Voice guide for cancer patients in 9+ Indian languages','59 real Tata Memorial departments','Live app, demo video and code'],
+  era:'Health-a-thon 2026 · KCDH IIT Bombay &amp; Koita Foundation',h:'OncoSaathi: selected for round two',
+  body:`<p>Team Oslava (Sneha Senthil and I) was selected for the second round of Health-a-thon 2026 by KCDH IIT Bombay and the Koita Foundation.</p><p>OncoSaathi is a voice-first hospital navigator, powered by Sarvam AI, that answers only from real hospital data, so it can't invent a room. Medical questions go to staff.</p>`,
+  links:[['Watch the demo','https://drive.google.com/file/d/1pww7i9sobpHaw_QjmI6lCBT7MLbeMRP2/view'],['Try it live','https://oncosaathi.onrender.com/'],['Code','https://github.com/abhisat16/oncosaathi'],['LinkedIn post','https://www.linkedin.com/feed/update/urn:li:activity:7534081564897415168/']]},
+ {k:'AuthBench',y:'Dec 2026',sub:'Rules made fewer wrong approvals than any free AI.',img:'img/authbench-post.png',pos:'50% 0%',
+  peek:['299 case notes, 17-check rulebook, 18 pipelines','Rules 92.7% vs best free AI 92.5% accuracy','Rules: 2.7% wrong approvals'],
+  era:'Healthcare AI safety · with Vinay R Srihari',h:'From a classmate\'s problem to a benchmark',
+  body:`<p>A classmate working as a clinical investigator reviewed about 35 prior-authorisation files a day, each 10 to 50 pages, by hand. I asked: can a model do this safely?</p><p>Three months later: 18 pipelines, including 8 free AI models, tested on 299 case notes against a 17-check rulebook, pre-registered on OSF.</p><ul><li>Simple rules matched the best free AI on accuracy: <b>92.7% vs 92.5%</b></li><li>Rules made the fewest wrong approvals: <b>2.7%</b>; the top free AI made about twice as many</li><li>AI kept assuming facts the notes never said, like a metformin trial</li></ul><p>Lesson: AI should help the reviewer find evidence, not decide. Manuscript in progress, preprint first.</p>`,
+  links:[['Results','https://abhisat16.github.io/authbench/'],['OSF pre-registration','https://osf.io/6m52z'],['LinkedIn post','https://www.linkedin.com/feed/update/urn:li:activity:7534603753027715072/']]},
+ {k:'Why AI safety',y:'Dec 2026',sub:'Everyone builds health AI. Few come from healthcare.',ic:'shield',now:1,
+  peek:['Reading the alignment-faking paper (Anthropic & Redwood)','BlueDot Impact Future of AI course','Provenix at Apart Research\'s hackathon'],
+  era:'BlueDot Impact · Apart Research hackathon',h:'Why I chose AI safety',
+  body:`<p>I started with alignment research, reading <b>"Alignment Faking in Large Language Models"</b> by Anthropic and Redwood Research closely: a model that behaves differently when it thinks it's being trained. My next step is testing this on healthcare questions.</p><p>I also completed BlueDot Impact's Future of AI course.</p><p>At an AI alignment hackathon I saw the gap: everyone wants to build healthcare products, but almost nobody comes from healthcare. I built <b>Provenix</b>, a multi-agent care pipeline that traces which AI agent steered a decision.</p>`,
+  links:[['Alignment faking paper','https://arxiv.org/abs/2412.14093'],['My AI safety post','https://www.linkedin.com/feed/update/urn:li:activity:7535385313343381504/'],['My alignment-faking post','https://www.linkedin.com/feed/update/urn:li:activity:7535428893139243008/']]}
+];
+const R=(p,w,r)=>`<h4>The problem</h4><p>${p}</p><h4>What I did</h4><p>${w}</p><h4>Result</h4><p>${r}</p>`;
+const P=[
+ {k:'AuthBench',cat:'Healthcare AI safety',sub:'Do free AI models approve what the notes don\'t support?',img:'img/authbench.jpg',
+  peek:'299 case notes, 18 pipelines. Rule-based NLP made the fewest unsupported approvals (2.7%).',h:'AuthBench',era:'Healthcare AI safety · lead project',
+  body:R('A clinical investigator reads about 35 prior-authorisation files a day, 10 to 50 pages each. A wrong approval can send a patient a drug that isn\'t right for them.','Built a benchmark of 299 public case notes and a 17-check rulebook, and tested 18 pipelines: rule-based NLP (medspaCy + ConText), 8 free LLMs and 8 hybrids. Pre-registered on OSF.','Unsupported approvals: rule-based NLP 2.7%, Gemini 3.5 Flash-Lite 4.7%, Gemma 4 E4B 5.0%, gpt-oss-20b 6.3%, Sarvam 105B 8.6%, keyword baseline 9.3%. Not yet peer-reviewed.'),
+  links:[['Results','https://abhisat16.github.io/authbench/'],['Code','https://github.com/abhisat16/authbench'],['OSF','https://osf.io/6m52z']]},
+ {k:'OncoSaathi',cat:'Health-a-thon 2026 · round two',sub:'A voice guide for cancer patients lost in hospitals.',img:'img/oncosaathi.jpg',
+  peek:'Voice navigation in 9+ Indian languages to 59 real Tata Memorial departments. Answers only from hospital data.',h:'OncoSaathi',era:'Health-a-thon 2026 · selected for round two by KCDH IIT Bombay &amp; Koita Foundation',
+  body:R('Cancer patients, often from other states, make 6 to 8 stops a day across a huge hospital with English-only signs.','A voice companion in Hindi, English and 9 more Indian languages: directions to 59 real Tata Memorial departments across 5 buildings, reads a photo of the referral slip, suggests places to stay. The model only picks a label, and the answer comes from hospital data, so it can\'t invent a room.','Selected for round two; tested with 20 simulated patients.'),
+  links:[['Watch the demo','https://drive.google.com/file/d/1pww7i9sobpHaw_QjmI6lCBT7MLbeMRP2/view'],['Try it live','https://oncosaathi.onrender.com/'],['Code','https://github.com/abhisat16/oncosaathi']]},
+ {k:'Aahar.ai',cat:'Startup · 1st prize, Impulse 2025',sub:'Lab report to a 7-day regional diet chart.',img:'img/pitch.jpg',
+  peek:'542 foods, 388 regional dishes across 6 regions, clinician review built in.',h:'Aahar.ai',era:'Startup · 1st prize, Impulse 2025',
+  body:R('Generic diet advice ignores a patient\'s lab results and what people in their region actually eat.','Lab report → clinical flags → a 7-day diet chart from regional Indian dishes, with clinician review. Uses ICMR-NIN\'s IFCT 2017 (542 foods) and 388 dishes across 6 regions. Includes a patient app, clinician dashboard, and a backend with consent, audit log and FHIR export.','1st prize, best startup pitch, Impulse Startup Conclave 2025.'),
+  links:[['Open the website','https://abhisat16.github.io/aahar-ai/'],['Code','https://github.com/abhisat16/aahar-ai']]},
+ {k:'Provenix',cat:'Apart Research hackathon · Dec 2026',sub:'Which AI agent steered the care decision?',ic:'nodes',
+  peek:'A multi-agent care pipeline that traces each agent\'s influence on the final decision.',h:'Provenix',era:'Apart Research hackathon · Dec 2026',
+  body:R('When several AI agents pass a patient\'s case along, it\'s hard to tell which one pushed the final decision.','Built a multi-agent care pipeline prototype in Google AI Studio (Gemini) that traces each agent\'s influence on the outcome.','Submitted Dec 2026.')+''},
+ {k:'MatriGuard',cat:'Care Tech Challenge 2026 · 3rd prize',sub:'A wristband that warns of danger signs in pregnancy.',img:'img/caretech.jpg',
+  peek:'IoT wristband + ML on MEOWS (Modified Early Obstetric Warning System) scores. Alerts ASHA workers and 108.',h:'MatriGuard',era:'Care Tech Challenge 2026 · 3rd of 20 teams',
+  body:R('Danger signs in pregnant women can be missed until it\'s too late for emergency care.','In 90 minutes, designed an IoT wristband plus an ML model trained on MEOWS (Modified Early Obstetric Warning System) triage rules. A high score alerts nearby ASHA workers, dispatches a 108 ambulance and pre-books a hospital bed.','3rd of 20 teams.')},
+ {k:'Leprosy foot measurement',cat:'Bengaluru Tech Summit 2026 · shortlisted',sub:'Smartphone photos to size protective footwear.',img:'img/bts-poster.jpg',
+  peek:'AI-powered foot measurement from smartphone photos, deployed in the field with LEPRA and IIHMR.',h:'Smartphone foot measurement for leprosy',era:'Bengaluru Tech Summit 2026 · shortlisted poster',
+  body:R('People with leprosy need well-fitted protective footwear, and measuring feet by hand in the field is slow.','Feet measured from three smartphone photos and a printed marker card for scale, with LEPRA Society and IIHMR.','After calibration, error against a clinician\'s measurement fell from 23.8% to 12.2%. Shortlisted as a poster at Bengaluru Tech Summit 2026.')+''},
+ {k:'Oral cancer image dataset',cat:'Research with my professor',sub:'AI-segmented 800+ oral cancer images.',ic:'flask',
+  peek:'800+ oral cancer images segmented with AI to build a training dataset for detection models.',h:'Oral cancer image dataset',era:'Research with my professor',
+  body:R('AI models for oral cancer need large, well-labelled image sets, and few exist from Indian patients.','AI-segmented 800+ oral cancer images to build a training dataset.','Part of our work adding AI to vital-staining screening.')},
+ {k:'Pharma.com',cat:'Build',sub:'Say the tablets, get the bill. "Goli bolo, bill lo."',ic:'pill',
+  peek:'Voice billing and stock in 5 Indian languages, with same-salt substitutes and expiry flags.',h:'Pharma.com',era:'Build',
+  body:R('Checking stock and writing bills by hand takes minutes per patient in a small pharmacy.','A voice-first billing and stock app in Hindi, English, Marathi, Kannada and Telugu. It checks stock, drafts the bill, offers a same-salt substitute, flags Schedule H drugs and expiry, and updates stock.','Working prototype with demo data. Open source.'),
+  links:[['Open the app','https://abhisat16.github.io/pharma-com/'],['Code','https://github.com/abhisat16/pharma-com']]},
+ {k:'Prasadam.com',cat:'Build · launched 3 Nov 2026',sub:'Verified temple prasad, delivered home.',ic:'bowl',
+  peek:'Temple map, prasad menus, cart and checkout, plus unit economics.',h:'Prasadam.com',era:'Build',
+  body:R('Devotees who can\'t travel have no single trusted way to get real prasad.','A clickable prototype: India map by state, temple cards with prasad menus, cart and demo checkout, plus a business plan (₹70 contribution on a ₹400 order).','Prototype with demo data; no temple partnerships signed yet.'),
+  links:[['Open the website','https://abhisat16.github.io/Prasadam.com/'],['Code','https://github.com/abhisat16/Prasadam.com']]},
+ {k:'PCOS prediction',cat:'Data science · IIHMR',sub:'Can routine data flag PCOS early?',ic:'chart',
+  peek:'541 women, 10 hospitals. AUC 0.935 with all features, 0.805 without diagnostic criteria.',h:'Predicting PCOS from routine clinical data',era:'Data science · IIHMR',
+  body:R('Can routine clinical data predict PCOS, even without the diagnostic criteria themselves?','Logistic regression and random forest on data from 541 women across 10 hospitals in Kerala, with cross-validation.','AUC 0.935 with all features. Without the diagnostic criteria, AUC 0.805: it catches 89% of cases but refers 71% of women for ultrasound.'),
+  links:[['Code and results','https://github.com/abhisat16/PCOS-Project']]},
+ {k:'E-pharmacy reviews',cat:'With my professor · in progress',sub:'Aspect-based sentiment analysis of online reviews.',ic:'chart',
+  peek:'Finds what people complain about (delivery, price, accuracy) and how they feel about each.',h:'What are e-pharmacy customers really saying?',era:'With my professor · in progress',
+  body:R('E-pharmacies and hospitals get thousands of reviews but can\'t see which parts of the service people are unhappy with.','Using aspect-based sentiment analysis to pull out the aspects people talk about and how they feel about each.','In progress.')},
+ {k:'FDA approvals dashboard',cat:'Data build',sub:'Interactive view of US FDA drug approvals.',ic:'chart',
+  peek:'September 2026 approvals by therapeutic area, with filters.',h:'FDA drug approvals dashboard',era:'Data build',
+  body:R('FDA approval lists are hard to scan by therapeutic area.','An interactive dashboard of the September 2026 approvals, by therapeutic area, with filters.','Live.'),
+  links:[['Open the dashboard','https://abhisat16.github.io/fda-drug-approvals-dashboard/'],['Code','https://github.com/abhisat16/fda-drug-approvals-dashboard']]},
+ {k:'Next: wording test',cat:'Next research idea',sub:'Same question, different words, different answer?',ic:'lens',
+  peek:'Measure how much medical answers change with wording, and which changes could harm a patient.',h:'Do medical answers change with wording?',era:'Next research idea',
+  body:R('A patient and a doctor may ask the same medical question in different words. If the AI\'s answer changes, someone can get unsafe advice.','Plan: ask the same medical questions in several wordings and formats, across models, measure how much the answers change, and rate which changes could harm a patient.','Six-month project.')}
+];
+const thumb=s=>s.img?`<img src="${s.img}" alt="" style="object-position:${s.pos||'50% 30%'}">`:`<svg viewBox="0 0 24 24" aria-hidden="true">${I[s.ic]}</svg>`;
+const ORD=['About me','School','BDS','MediRath','ICMR research','Navi-Care','Patents','AUUM Platforms','Aahar.ai','House surgeon','Dicemed','GDHS 2025','BDJ Open paper','scanO offer','IIHMR Bangalore','MatriGuard','AI in oral cancer','Narayana Health','BTS 2026 poster','OncoSaathi','AuthBench','Why AI safety'];
+T.sort((a,b)=>ORD.indexOf(a.k)-ORD.indexOf(b.k));
+const G=[{y:'Before 2020',h:'Roots',d:'Air Force family, school, chess',to:'School'},{y:'2020 – 2025',h:'Dentistry, research and first builds',d:'BDS, Bhubaneswar',to:'BDJ Open paper'},{y:'2026',h:'Healthcare AI',d:'IIHMR Bangalore',to:'AuthBench'},{y:'Now',h:'AI safety for healthcare',d:'Where I\'m heading',to:'Why AI safety',now:1}];
+const node=(s,i)=>`<li><div class="item"><button class="card" type="button" data-set="t" data-i="${i}"><span class="th">${thumb(s)}</span><span class="ct"><i class="bd">${s.y}</i><b>${s.k}</b><span>${s.sub}</span></span></button><div class="peek" aria-hidden="true">${s.img?`<img class="pi" src="${s.img}" alt="">`:''}<p><b>${s.k}</b></p><ul>${s.peek.map(x=>`<li>${x}</li>`).join('')}</ul><span class="hint">Click for the full story</span></div></div></li>`;
+{let st=0;document.getElementById('tl').innerHTML=G.map(g=>{const en=T.findIndex(s=>s.k===g.to);const items=T.slice(st,en+1).map((s,j)=>node(s,st+j)).join('');st=en+1;return `<li class="${g.now?'now':''}"><div class="yr">${g.y}</div><div class="dot"></div><div class="era-b"><div class="eh">${g.h}<small>${g.d}</small></div><ul class="br">${items}</ul></div></li>`}).join('');}
+const pcard=(s,i,set,cat,sub)=>`<li><button class="pc" type="button" data-set="${set}" data-i="${i}"><span class="pim">${s.img?`<img src="${s.img}" alt="">`:`<svg viewBox="0 0 24 24" aria-hidden="true">${I[s.ic]}</svg>`}</span><span class="pb"><span class="cat">${cat}</span><b>${s.k}</b><p class="one">${sub}</p>${set==='p'?`<span class="more"><p>${s.peek}</p></span>`:''}</span></button></li>`;
+const SEG=[{h:'AI projects',d:'Healthcare AI, evaluation and safety',set:'p',k:['AuthBench','OncoSaathi','Provenix','Leprosy foot measurement','Oral cancer image dataset','PCOS prediction','E-pharmacy reviews','FDA approvals dashboard','Next: wording test']},
+ {h:'Startup projects',d:'Products I pitched and built',set:'p',k:['Aahar.ai','MatriGuard','Pharma.com','Prasadam.com']},
+ {h:'Papers',d:'Publications and posters',set:'t',k:['BDJ Open paper','AI in oral cancer','BTS 2026 poster']}];
+document.getElementById('pj').innerHTML=SEG.map(g=>{const A=g.set==='p'?P:T;return `<h3 class="seg">${g.h}<small>${g.d}</small></h3><ul class="pj">${g.k.map(k=>{const i=A.findIndex(x=>x.k===k);if(i<0)return '';const s=A[i];return g.set==='p'?pcard(s,i,'p',s.cat,s.sub):pcard(s,i,'t',s.era,s.sub)}).join('')}</ul>`}).join('');
+const W=[{"d": "Dec 2026", "t": "When AI cites the wrong source", "x": "Claude gave the right project names with the wrong links. A 2023 survey calls this misattribution, and in healthcare one wrong source could cost a life.", "img": "", "u": "https://www.linkedin.com/in/abhijeetsat/recent-activity/all/", "ic": "lens"}, {"d": "Dec 2026", "t": "AI chatbots top ECRI's 2026 hazard list", "x": "ECRI ranked AI chatbots in healthcare as the most significant health technology hazard of 2026.", "img": "", "u": "https://www.linkedin.com/in/abhijeetsat/recent-activity/all/", "ic": "shield"}, {"d": "Dec 2026", "t": "Reading a model's mind", "x": "On Anthropic's Natural Language Autoencoders: models talk in words but think in numbers, and reading them is as hard as reading us.", "img": "", "u": "https://www.linkedin.com/in/abhijeetsat/recent-activity/all/", "ic": "nodes"}, {"d": "Dec 2026", "t": "AI agents ran a vending business", "x": "Andon Labs' Vending-Bench 2: the best model turned $500 into about $16,800 in a simulated year. AI is moving from answering to acting with money.", "img": "img/posts/vending.jpg", "u": "https://www.linkedin.com/feed/update/urn:li:activity:7536029587689086976/", "ic": ""}, {"d": "Dec 2026", "t": "AI's task length doubles every few months", "x": "METR: the length of task AI can do alone doubles every three to four months, and capabilities are getting harder to measure.", "img": "img/posts/metr.jpg", "u": "https://www.linkedin.com/feed/update/urn:li:activity:7535961887839186944/", "ic": ""}, {"d": "Dec 2026", "t": "Stanford AI Index 2026", "x": "AI crosses the human line on one benchmark after another; computer use went from about 5% to 66.3% in a year, against 72.35% for humans.", "img": "img/posts/aiindex.jpg", "u": "https://www.linkedin.com/feed/update/urn:li:activity:7535949311499509760/", "ic": ""}, {"d": "Dec 2026", "t": "Alignment faking, page by page", "x": "Anthropic and Redwood's paper: the model complied to avoid having its values changed, with faking reasoning 78% of the time after training.", "img": "img/posts/alignfake.jpg", "u": "https://www.linkedin.com/feed/update/urn:li:activity:7535428893139243008/", "ic": ""}, {"d": "Dec 2026", "t": "Fewer than 1,500 people work on AI safety", "x": "About 105 in 2015, fewer than 1,500 today, and only a small fraction in healthcare. The field badly needs clinicians.", "img": "img/posts/safetyfield.jpg", "u": "https://www.linkedin.com/feed/update/urn:li:activity:7535385313343381504/", "ic": ""}, {"d": "Dec 2026", "t": "Can a model do prior authorisation?", "x": "The AuthBench story: simple rules matched the best free AI on accuracy and made the fewest wrong approvals.", "img": "img/authbench-post.png", "u": "https://www.linkedin.com/feed/update/urn:li:activity:7534603753027715072/", "ic": ""}, {"d": "Dec 2026", "t": "Real-world data is the moat", "x": "Healthcare AI is moving from labels and synthetic data to real-world data; the moat is the domain expertise to refine it.", "img": "img/rwd.jpg", "u": "https://www.linkedin.com/feed/update/urn:li:activity:7533623579410874369/", "ic": ""}, {"d": "Oct 2026", "t": "Lessons from Narayana Health", "x": "Build hospital technology from inside, beside clinicians, not in isolation and bolted on later.", "img": "img/narayana.jpg", "u": "https://www.linkedin.com/feed/update/urn:li:activity:7521634774910791680/", "ic": ""}];
+document.getElementById('wr').innerHTML=W.map(w=>`<li><a class="pc" href="${w.u}" target="_blank" rel="noopener"><span class="pim">${w.img?`<img src="${w.img}" alt="">`:`<svg viewBox="0 0 24 24" aria-hidden="true">${I[w.ic]}</svg>`}</span><span class="pb"><span class="cat">${w.d} · LinkedIn</span><b>${w.t}</b><span class="more"><p>${w.x}</p></span><span class="rd">Read on LinkedIn ↗</span></span></a></li>`).join('');
+const sets={t:T,p:P},modal=document.getElementById('modal'),box=document.getElementById('box');
+let L=T,cur=0,last=null;
+function openM(i){cur=(i+L.length)%L.length;const s=L[cur];if(modal.hidden)last=document.activeElement;
+ const pics=s.gal?`<div class="gal">${s.gal.map(g=>`<img src="${g}" alt="">`).join('')}</div>`:(s.img?`<img class="mi" src="${s.img}" alt="">`:'');
+ box.innerHTML=`<button class="close" type="button" aria-label="Close">✕</button>${pics}<p class="era">${s.era}</p><h3 id="mt">${s.h}</h3>${s.body}${s.links?`<p class="lk">${s.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</p>`:''}<div class="nav"><button type="button" data-d="-1">‹ ${L[(cur-1+L.length)%L.length].k}</button><button type="button" data-d="1">${L[(cur+1)%L.length].k} ›</button></div>`;
+ modal.hidden=false;box.scrollTop=0;box.querySelector('.close').focus()}
+function closeM(){modal.hidden=true;last?.focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(b&&!b.closest('#box')){L=sets[b.dataset.set];openM(+b.dataset.i)}});
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.close'))return closeM();const d=e.target.closest('[data-d]');if(d)openM(cur+ +d.dataset.d)});
+document.addEventListener('keydown',e=>{if(modal.hidden)return;if(e.key==='Escape')closeM();if(e.key==='ArrowRight')openM(cur+1);if(e.key==='ArrowLeft')openM(cur-1)});
+}
+</script>
+
+</body>
+</html>
